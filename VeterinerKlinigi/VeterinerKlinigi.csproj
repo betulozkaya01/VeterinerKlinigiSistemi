@@ -18,8 +18,6 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Folder Include="Entities\" />
-    <Folder Include="Data\" />
     <Folder Include="DT0s\" />
     <Folder Include="McpTools\" />
     <Folder Include="Services\" />
