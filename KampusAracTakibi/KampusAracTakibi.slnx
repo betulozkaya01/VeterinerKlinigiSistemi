@@ -1,0 +1,7 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Project Path="KampusAracTakibi.vcxproj" Id="9fedda36-e004-4722-a99e-8e33226505c3" />
+</Solution>
