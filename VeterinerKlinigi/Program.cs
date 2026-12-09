@@ -37,6 +37,7 @@ builder.Services.ConfigureApplicationCookie(options =>
 builder.Services.AddScoped<VeterinerKlinigi.Services.IServiceManagementService, VeterinerKlinigi.Services.ServiceManagementService>();
 
 builder.Services.AddControllersWithViews();
+builder.Services.AddScoped<VeterinerKlinigi.Services.IVeterinarianService, VeterinerKlinigi.Services.VeterinarianService>();
 
 var app = builder.Build();
 

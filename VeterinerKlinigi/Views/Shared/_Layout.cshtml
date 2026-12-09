@@ -23,11 +23,14 @@
                         <li class="nav-item">
                             <a class="nav-link text-light" asp-controller="Home" asp-action="Index">Ana Sayfa</a>
                         </li>
-                        @if (User.IsInRole("Admin"))
-                        {
-                            <li class="nav-item">
-                                <a class="nav-link text-warning fw-semibold" asp-controller="Services" asp-action="Index">Hizmet Yönetimi</a>
-                            </li>
+                       @if (User.IsInRole("Admin"))
+                        {  
+                              <li class="nav-item">
+                               <a class="nav-link text-warning fw-semibold" asp-controller="Services" asp-action="Index">Hizmet Yönetimi</a>
+                               </li>
+                              <li class="nav-item">
+                                <a class="nav-link text-warning fw-semibold" asp-controller="Veterinarians" asp-action="Index">Veteriner Yönetimi</a>
+                                 </li>
                         }
                         @if (User.IsInRole("Veteriner"))
                         {
