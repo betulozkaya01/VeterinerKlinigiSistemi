@@ -8,7 +8,7 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <Content Remove="Views\account\AccessDenied.cshtml" />
+    <Content Remove="Views\Account\AccessDenied.cshtml" />
   </ItemGroup>
 
   <ItemGroup>
@@ -24,11 +24,10 @@
   <ItemGroup>
     <Folder Include="DT0s\" />
     <Folder Include="McpTools\" />
-    <Folder Include="Services\" />
   </ItemGroup>
 
   <ItemGroup>
-    <None Include="Views\account\AccessDenied.cshtml" />
+    <None Include="Views\Account\AccessDenied.cshtml" />
   </ItemGroup>
 
 </Project>

@@ -4,13 +4,6 @@ namespace VeterinerKlinigi.Models
 {
     public class RegisterViewModel
     {
-    }
-}using System.ComponentModel.DataAnnotations;
-
-namespace VeterinerKlinigi.Models
-{
-    public class RegisterViewModel
-    {
         [Required(ErrorMessage = "Ad Soyad alanı zorunludur.")]
         [Display(Name = "Ad Soyad")]
         public string FullName { get; set; } = string.Empty;
