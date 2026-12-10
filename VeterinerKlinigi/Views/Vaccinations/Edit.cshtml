@@ -1,0 +1,49 @@
+﻿@model VeterinerKlinigi.Entities.VaccinationRecord
+@{
+    ViewData["Title"] = "Aşı Kaydı Düzenle";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card shadow-sm">
+            <div class="card-header bg-warning">
+                <h5 class="mb-0">@ViewBag.PetName — Aşı Kaydını Güncelle</h5>
+            </div>
+            <div class="card-body">
+                <form asp-action="Edit" method="post">
+                    <input type="hidden" asp-for="Id" />
+                    <input type="hidden" asp-for="PetId" />
+                    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                    <div class="mb-3">
+                        <label asp-for="VaccineName" class="form-label">Aşı Adı</label>
+                        <input asp-for="VaccineName" class="form-control" />
+                        <span asp-validation-for="VaccineName" class="text-danger"></span>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label asp-for="DateAdministered" class="form-label">Yapıldığı Tarih</label>
+                            <input asp-for="DateAdministered" type="date" class="form-control" />
+                            <span asp-validation-for="DateAdministered" class="text-danger"></span>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label asp-for="NextDueDate" class="form-label">Bir Sonraki Doz Tarihi</label>
+                            <input asp-for="NextDueDate" type="date" class="form-control" />
+                            <span asp-validation-for="NextDueDate" class="text-danger"></span>
+                        </div>
+                    </div>
+
+                    <div class="d-flex justify-content-between">
+                        <a asp-action="Index" asp-route-petId="@Model.PetId" class="btn btn-secondary">İptal</a>
+                        <button type="submit" class="btn btn-warning">Güncelle</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

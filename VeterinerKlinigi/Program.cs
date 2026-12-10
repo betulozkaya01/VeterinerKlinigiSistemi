@@ -39,6 +39,7 @@ builder.Services.AddScoped<VeterinerKlinigi.Services.IServiceManagementService, 
 builder.Services.AddControllersWithViews();
 builder.Services.AddScoped<VeterinerKlinigi.Services.IVeterinarianService, VeterinerKlinigi.Services.VeterinarianService>();
 builder.Services.AddScoped<VeterinerKlinigi.Services.IPetService, VeterinerKlinigi.Services.PetService>();
+builder.Services.AddScoped<VeterinerKlinigi.Services.IVaccinationService, VeterinerKlinigi.Services.VaccinationService>();
 var app = builder.Build();
 
 // Uygulama başlarken rolleri ve Admin hesabını otomatik oluştur
