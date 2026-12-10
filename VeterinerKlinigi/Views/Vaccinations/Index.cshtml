@@ -1,0 +1,91 @@
+﻿@model IEnumerable<VeterinerKlinigi.Entities.VaccinationRecord>
+@{
+    var pet = ViewBag.Pet as VeterinerKlinigi.Entities.Pet;
+    ViewData["Title"] = $"{pet?.Name} - Aşı Karnesi";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <div>
+        <h2 class="mb-0">💉 @pet?.Name — Aşı Takvimi ve Geçmişi</h2>
+        <small class="text-muted">@pet?.Species - @pet?.Breed</small>
+    </div>
+    <div>
+        <a asp-controller="Pets" asp-action="Index" class="btn btn-outline-secondary me-2">← Hayvanlarıma Dön</a>
+        <a asp-action="Create" asp-route-petId="@pet?.Id" class="btn btn-primary">+ Yeni Aşı Kaydı Ekle</a>
+    </div>
+</div>
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show">
+        @TempData["SuccessMessage"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+@if (TempData["ErrorMessage"] != null)
+{
+    <div class="alert alert-danger alert-dismissible fade show">
+        @TempData["ErrorMessage"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+
+<div class="card shadow-sm">
+    <div class="card-body">
+        @if (!Model.Any())
+        {
+            <p class="text-muted mb-0">Bu evcil hayvan için henüz aşı kaydı girilmemiş.</p>
+        }
+        else
+        {
+            <table class="table table-hover align-middle">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Aşı Adı</th>
+                        <th>Yapıldığı Tarih</th>
+                        <th>Bir Sonraki Doz Tarihi</th>
+                        <th>Durum</th>
+                        <th class="text-end">İşlemler</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td class="fw-semibold">@item.VaccineName</td>
+                            <td>@item.DateAdministered.ToString("dd.MM.yyyy")</td>
+                            <td>
+                                @(item.NextDueDate.HasValue ? item.NextDueDate.Value.ToString("dd.MM.yyyy") : "Tek Doz / Belirtilmedi")
+                            </td>
+                            <td>
+                                @if (!item.NextDueDate.HasValue)
+                                {
+                                    <span class="badge bg-secondary">Tamamlandı</span>
+                                }
+                                else if (item.NextDueDate.Value.Date < DateTime.Today)
+                                {
+                                    <span class="badge bg-danger">Gecikmiş Doz!</span>
+                                }
+                                else if (item.NextDueDate.Value.Date <= DateTime.Today.AddDays(30))
+                                {
+                                    <span class="badge bg-warning text-dark">Yaklaşıyor</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-success">Güncel</span>
+                                }
+                            </td>
+                            <td class="text-end">
+                                <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-warning">Düzenle</a>
+                                <form asp-action="Delete" asp-route-id="@item.Id" asp-route-petId="@item.PetId" method="post" class="d-inline"
+                                      onsubmit="return confirm('Bu aşı kaydını silmek istediğinize emin misiniz?');">
+                                    <button type="submit" class="btn btn-sm btn-danger">Sil</button>
+                                </form>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        }
+    </div>
+</div>
