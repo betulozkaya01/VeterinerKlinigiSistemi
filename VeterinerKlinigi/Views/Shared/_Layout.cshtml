@@ -38,11 +38,11 @@
                                 <span class="nav-link text-info fw-semibold">[Veteriner Paneli]</span>
                             </li>
                         }
-                        @if (User.IsInRole("Uye"))
+                       @if (User.IsInRole("Uye"))
                         {
                             <li class="nav-item">
-                                <span class="nav-link text-success fw-semibold">[Hayvanlarım & Randevularım]</span>
-                            </li>
+                             <a class="nav-link text-success fw-semibold" asp-controller="Pets" asp-action="Index">Evcil Hayvanlarım</a>
+                              </li>
                         }
                     </ul>
 

@@ -24,6 +24,7 @@
   <ItemGroup>
     <Folder Include="DT0s\" />
     <Folder Include="McpTools\" />
+    <Folder Include="wwwroot\images\pets\" />
   </ItemGroup>
 
   <ItemGroup>
