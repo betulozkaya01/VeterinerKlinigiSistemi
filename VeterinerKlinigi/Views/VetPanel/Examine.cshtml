@@ -1,0 +1,47 @@
+﻿@model VeterinerKlinigi.Entities.Appointment
+@{
+    ViewData["Title"] = "Muayene ve Not Girişi";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-7">
+        <div class="card shadow-sm">
+            <div class="card-header bg-success text-white">
+                <h5 class="mb-0">🩺 Hasta Muayene Kaydı</h5>
+            </div>
+            <div class="card-body">
+                <div class="row mb-3 p-2 bg-light rounded border">
+                    <div class="col-md-6">
+                        <p class="mb-1"><strong>Hasta Adı:</strong> @Model.Pet?.Name</p>
+                        <p class="mb-1"><strong>Tür / Irk:</strong> @Model.Pet?.Species - @Model.Pet?.Breed</p>
+                        <p class="mb-0"><strong>Kilo:</strong> @Model.Pet?.Weight kg</p>
+                    </div>
+                    <div class="col-md-6">
+                        <p class="mb-1"><strong>Sahibi:</strong> @Model.Pet?.Owner?.FullName</p>
+                        <p class="mb-1"><strong>İşlem:</strong> @Model.Service?.Name</p>
+                        <p class="mb-0"><strong>Tarih:</strong> @Model.AppointmentDate.ToString("dd.MM.yyyy HH:mm")</p>
+                    </div>
+                </div>
+
+                <form asp-action="Examine" method="post">
+                    <input type="hidden" name="id" value="@Model.Id" />
+
+                    <div class="mb-3">
+                        <label for="examinationNote" class="form-label fw-bold">Muayene Bulguları ve Hekim Notu</label>
+                        <textarea id="examinationNote" name="examinationNote" rows="5" class="form-control"
+                                  placeholder="Teşhis, uygulanan tedavi, reçete veya kontrol önerilerini giriniz..." required>@Model.ExaminationNote</textarea>
+                    </div>
+
+                    <div class="d-flex justify-content-between align-items-center">
+                        <a asp-action="Index" class="btn btn-secondary">← Takvime Dön</a>
+                        <div>
+                            <a asp-controller="Vaccinations" asp-action="Create" asp-route-petId="@Model.PetId"
+                               class="btn btn-outline-info me-2">+ Yeni Aşı Ekle</a>
+                            <button type="submit" class="btn btn-success">Kaydet ve Randevuyu Tamamla</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

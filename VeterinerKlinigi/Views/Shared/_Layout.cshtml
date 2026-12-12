@@ -35,12 +35,12 @@
                                       <a class="nav-link text-dark" asp-controller="Appointments" asp-action="Index">Tüm Randevular</a>
                                     </li>
                         }
-                        @if (User.IsInRole("Veteriner"))
-                        {
-                            <li class="nav-item">
-                                <span class="nav-link text-info fw-semibold">[Veteriner Paneli]</span>
-                            </li>
-                        }
+                       @if (User.IsInRole("Veteriner"))
+                          {
+                             <li class="nav-item">
+                             <a class="nav-link text-primary fw-semibold" asp-controller="VetPanel" asp-action="Index">🩺 Randevu Takvimim</a>
+                               </li>
+                            }
                        @if (User.IsInRole("Uye"))
                         {
                             <li class="nav-item">
