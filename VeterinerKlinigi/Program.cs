@@ -36,7 +36,11 @@ builder.Services.ConfigureApplicationCookie(options =>
 });
 builder.Services.AddScoped<VeterinerKlinigi.Services.IServiceManagementService, VeterinerKlinigi.Services.ServiceManagementService>();
 
-builder.Services.AddControllersWithViews();
+builder.Services.AddControllersWithViews()
+    .AddJsonOptions(options =>
+    {
+        options.JsonSerializerOptions.ReferenceHandler = System.Text.Json.Serialization.ReferenceHandler.IgnoreCycles;
+    });
 builder.Services.AddScoped<VeterinerKlinigi.Services.IVeterinarianService, VeterinerKlinigi.Services.VeterinarianService>();
 builder.Services.AddScoped<VeterinerKlinigi.Services.IPetService, VeterinerKlinigi.Services.PetService>();
 builder.Services.AddScoped<VeterinerKlinigi.Services.IVaccinationService, VeterinerKlinigi.Services.VaccinationService>();
