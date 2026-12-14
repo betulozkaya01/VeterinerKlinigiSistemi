@@ -23,6 +23,9 @@
                         <li class="nav-item">
                             <a class="nav-link text-light" asp-controller="Home" asp-action="Index">Ana Sayfa</a>
                         </li>
+                          <li class="nav-item">
+                             <a class="nav-link text-success fw-semibold" asp-controller="Assistant" asp-action="Index">🤖 AI Asistan</a>
+                                </li>
                        @if (User.IsInRole("Admin"))
                         {  
                               <li class="nav-item">

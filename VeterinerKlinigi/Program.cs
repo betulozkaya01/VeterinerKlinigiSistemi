@@ -2,6 +2,7 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using VeterinerKlinigi.Data;
 using VeterinerKlinigi.Entities;
+using VeterinerKlinigi.Services;
 
 // PostgreSQL DateTime uyumluluğu için kritik ayar
 AppContext.SetSwitch("Npgsql.EnableLegacyTimestampBehavior", true);
@@ -45,6 +46,7 @@ builder.Services.AddScoped<VeterinerKlinigi.Services.IVeterinarianService, Veter
 builder.Services.AddScoped<VeterinerKlinigi.Services.IPetService, VeterinerKlinigi.Services.PetService>();
 builder.Services.AddScoped<VeterinerKlinigi.Services.IVaccinationService, VeterinerKlinigi.Services.VaccinationService>();
 builder.Services.AddScoped<VeterinerKlinigi.Services.IAppointmentService, VeterinerKlinigi.Services.AppointmentService>();
+builder.Services.AddScoped<IClinicAiAssistantService, ClinicAiAssistantService>();
 var app = builder.Build();
 
 // Uygulama başlarken rolleri ve Admin hesabını otomatik oluştur
