@@ -1,0 +1,111 @@
+﻿@using System.Text.Json
+@{
+    ViewData["Title"] = "Klinik Raporlar ve Analiz";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h2 class="fw-bold mb-0">📊 Klinik Finans ve Performans Raporu</h2>
+        <small class="text-muted">Tamamlanan ve planlanan randevular üzerinden canlı analiz</small>
+    </div>
+    <button onclick="window.print()" class="btn btn-outline-secondary btn-sm">🖨️ Raporu Yazdır / PDF</button>
+</div>
+
+<!-- Finansal Özet Kartları -->
+<div class="row g-4 mb-4">
+    <div class="col-md-3 col-6">
+        <div class="card card-hover p-3 border-start border-4 border-success">
+            <small class="text-muted fw-semibold">Gerçekleşen Ciro</small>
+            <h3 class="fw-bold text-success mt-1 mb-0">@(((decimal)ViewBag.TotalRevenue).ToString("C2"))</h3>
+            <small class="text-muted">Tamamlanan işlemler</small>
+        </div>
+    </div>
+    <div class="col-md-3 col-6">
+        <div class="card card-hover p-3 border-start border-4 border-primary">
+            <small class="text-muted fw-semibold">Beklenen Gelir</small>
+            <h3 class="fw-bold text-primary mt-1 mb-0">@(((decimal)ViewBag.ExpectedRevenue).ToString("C2"))</h3>
+            <small class="text-muted">Onaylı randevular</small>
+        </div>
+    </div>
+    <div class="col-md-3 col-6">
+        <div class="card card-hover p-3 border-start border-4 border-info">
+            <small class="text-muted fw-semibold">Tamamlanan Muayene</small>
+            <h3 class="fw-bold text-info mt-1 mb-0">@ViewBag.CompletedCount / @ViewBag.TotalAppointments</h3>
+            <small class="text-muted">Toplam randevu oranı</small>
+        </div>
+    </div>
+    <div class="col-md-3 col-6">
+        <div class="card card-hover p-3 border-start border-4 border-danger">
+            <small class="text-muted fw-semibold">İptal Edilen</small>
+            <h3 class="fw-bold text-danger mt-1 mb-0">@ViewBag.CancelledCount</h3>
+            <small class="text-muted">İptal kaydı</small>
+        </div>
+    </div>
+</div>
+
+<!-- Grafikler Alanı -->
+<div class="row g-4">
+    <div class="col-md-6">
+        <div class="card p-4 h-100">
+            <h5 class="fw-bold mb-3">💰 Hizmet Bazlı Gelir Dağılımı (₺)</h5>
+            <canvas id="serviceRevenueChart" style="max-height: 280px;"></canvas>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card p-4 h-100">
+            <h5 class="fw-bold mb-3">🩺 Hekim Bazlı Tamamlanan Muayene Sayısı</h5>
+            <canvas id="vetPerformanceChart" style="max-height: 280px;"></canvas>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        const serviceLabels = @Html.Raw(JsonSerializer.Serialize(ViewBag.ServiceLabels));
+        const serviceTotals = @Html.Raw(JsonSerializer.Serialize(ViewBag.ServiceTotals));
+        const vetLabels = @Html.Raw(JsonSerializer.Serialize(ViewBag.VetLabels));
+        const vetCounts = @Html.Raw(JsonSerializer.Serialize(ViewBag.VetCounts));
+
+        // 1. Hizmet Gelir Grafiği (Doughnut)
+        new Chart(document.getElementById('serviceRevenueChart'), {
+            type: 'doughnut',
+            data: {
+                labels: serviceLabels.length ? serviceLabels : ['Henüz tamamlanan işlem yok'],
+                datasets: [{
+                    data: serviceTotals.length ? serviceTotals : [1],
+                    backgroundColor: ['#0d9488', '#3b82f6', '#f59e0b', '#8b5cf6', '#ec4899', '#10b981']
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: { position: 'bottom' }
+                }
+            }
+        });
+
+        // 2. Hekim Performans Grafiği (Bar)
+        new Chart(document.getElementById('vetPerformanceChart'), {
+            type: 'bar',
+            data: {
+                labels: vetLabels.length ? vetLabels : ['Veri Yok'],
+                datasets: [{
+                    label: 'Tamamlanan Muayene',
+                    data: vetCounts.length ? vetCounts : [0],
+                    backgroundColor: '#0f766e',
+                    borderRadius: 6
+                }]
+            },
+            options: {
+                responsive: true,
+                scales: {
+                    y: { beginAtZero: true, ticks: { stepSize: 1 } }
+                },
+                plugins: {
+                    legend: { display: false }
+                }
+            }
+        });
+    </script>
+}
