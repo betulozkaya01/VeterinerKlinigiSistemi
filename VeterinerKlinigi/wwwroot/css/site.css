@@ -29,3 +29,75 @@ body {
 .form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
   text-align: start;
 }
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+    --vet-primary: #0d9488;
+    --vet-primary-dark: #0f766e;
+    --vet-bg: #f4f7f6;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--vet-bg);
+    color: #1e293b;
+}
+
+/* Modern Navbar */
+.navbar-vet {
+    background: linear-gradient(135deg, #0f766e 0%, #0d9488 100%) !important;
+    box-shadow: 0 4px 12px rgba(13, 148, 136, 0.15);
+}
+
+    .navbar-vet .navbar-brand,
+    .navbar-vet .nav-link {
+        color: #ffffff !important;
+        font-weight: 500;
+        transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+        .navbar-vet .nav-link:hover {
+            opacity: 0.85;
+            transform: translateY(-1px);
+        }
+
+/* Kartlar ve Tablolar */
+.card {
+    border: none;
+    border-radius: 14px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card-hover:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 25px rgba(13, 148, 136, 0.12);
+}
+
+/* Hero Banner */
+.hero-section {
+    background: linear-gradient(135deg, #0f766e 0%, #14b8a6 100%);
+    color: white;
+    border-radius: 20px;
+    padding: 3.5rem 2.5rem;
+    box-shadow: 0 12px 30px rgba(13, 148, 136, 0.2);
+}
+
+/* Buton İyileştirmeleri */
+.btn {
+    border-radius: 8px;
+    font-weight: 500;
+    padding: 0.45rem 1rem;
+}
+
+.btn-vet {
+    background-color: var(--vet-primary);
+    border-color: var(--vet-primary);
+    color: #fff;
+}
+
+    .btn-vet:hover {
+        background-color: var(--vet-primary-dark);
+        border-color: var(--vet-primary-dark);
+        color: #fff;
+    }
