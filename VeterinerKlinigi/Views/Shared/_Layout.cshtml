@@ -48,15 +48,15 @@
                                </li>
                             }
                        @if (User.IsInRole("Uye"))
-                        {
-                            <li class="nav-item">
-                             <a class="nav-link text-success fw-semibold" asp-controller="Pets" asp-action="Index">Evcil Hayvanlarım</a>
-                              </li>
-                              <li class="nav-item">
-                              <a class="nav-link text-success fw-semibold" asp-controller="Appointments" asp-action="Index">Randevularım</a>
-                            </li>
-                        }
-                    </ul>
+                            {
+                                <li class="nav-item">
+                                    <a class="nav-link text-success fw-semibold" asp-controller="Pets" asp-action="Index">Evcil Hayvanlarım</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link text-success fw-semibold" asp-controller="Appointments" asp-action="Index">Randevularım</a>
+                                </li>
+                            }
+                        </ul>
 
                     <ul class="navbar-nav">
                         @if (User.Identity != null && User.Identity.IsAuthenticated)
