@@ -26,7 +26,7 @@ namespace VeterinerKlinigi.Controllers
 
             var featuredServices = await _context.Services
                 .OrderBy(s => s.Price)
-                .Take(3)
+    
                 .ToListAsync();
 
             return View(featuredServices);
